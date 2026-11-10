@@ -87,4 +87,4 @@ Then `ssh fe-pro "cd /srv/stacks/caddy && docker compose restart caddy"`. Confir
 
 From a tailnet device, browse to `https://{{NAME}}.fmje.dev/` and confirm it loads with a Let's Encrypt certificate (a `curl: (60)` means the DNS-01 challenge hasn't completed — `docker logs caddy`). {{APP_CHECKS: what to look at in the app to know the data and auth came across}}
 
-Finally, add the service to `~/SERVER.md` on `fe-pro`.
+Finally, on `fe-pro`, add the service's row to the index in `~/SERVER.md` and write `/srv/fe-pro/services/{{NAME}}.md` (what is true on the box and not in this repo), then commit them in `/srv/fe-pro`.
