@@ -2,7 +2,9 @@
 
 One-time setup, run by hand. Deliberately not a script: most of this is Finn's to do, and a repeatable script that silently re-did it would be dangerous. Redeploys after this go through `deploy/deploy.sh`.
 
-**`~/SERVER.md` on `fe-pro` is authoritative** over anything assumed here — check it first, and add this service to it when done.
+**`~/SERVER.md` on `fe-pro` is authoritative** over anything assumed here — check it first, and add this service to it when done. Every command below is run by Finn, as `finne`, in a shell already on fe-pro, except where a step says it runs on the laptop.
+
+{{NEW_ACCOUNT_STEP: only when setup proposed an account of its own — a step "Make the `<account>` account (uid N)" before the stack directory, with SERVER.md's *Accounts* commands (group first, so the gid matches) and adding its row there; otherwise delete this line}}
 
 ## 1. Point `{{NAME}}.fmje.dev` at the tailnet IP
 
@@ -12,38 +14,37 @@ In Cloudflare's DNS for `fmje.dev`, add an **A record** `{{NAME}}` → `fe-pro`'
 
 ## 2. Create `/srv/stacks/{{NAME}}`
 
-The one privileged step — `/srv/stacks` is root-owned. Use `ssh -t`, since `sudo` prompts. The stack directory (code,
+The one privileged step for the stack — `/srv/stacks` is root-owned. The stack directory (code,
 compose, env file) is `finne`'s, so deploys need no `sudo`; `data/` belongs to the service's account, {{ACCOUNT}}
 (`SERVER.md`, "Accounts"), so the service can write nothing else.
 
 ```bash
-ssh -t fe-pro "sudo mkdir -p /srv/stacks/{{NAME}} && sudo chown 1000:1000 /srv/stacks/{{NAME}} && \
-  sudo install -d -o {{ACCOUNT}} -g {{ACCOUNT}} -m 750 /srv/stacks/{{NAME}}/data"
+sudo mkdir -p /srv/stacks/{{NAME}} && sudo chown 1000:1000 /srv/stacks/{{NAME}} && sudo install -d -o {{ACCOUNT}} -g {{ACCOUNT}} -m 750 /srv/stacks/{{NAME}}/data
 ```
 
 ## 3. Clone the repo
 
 ```bash
-ssh fe-pro "git clone {{REPO_URL}} /srv/stacks/{{NAME}}/repo"
+git clone {{REPO_URL}} /srv/stacks/{{NAME}}/repo
 ```
 
 ## 4. Write `{{NAME}}.env`
 
 ```bash
-scp deploy/{{NAME}}.env.example fe-pro:/srv/stacks/{{NAME}}/{{NAME}}.env
-ssh fe-pro "chmod 600 /srv/stacks/{{NAME}}/{{NAME}}.env"
-# then edit it on the server by hand -- fresh secrets, never the laptop's
+cp /srv/stacks/{{NAME}}/repo/deploy/{{NAME}}.env.example /srv/stacks/{{NAME}}/{{NAME}}.env && chmod 600 /srv/stacks/{{NAME}}/{{NAME}}.env
 ```
+
+Then edit it by hand — fresh secrets, never a dev checkout's.
 
 ## 5. Copy existing data across (only if there is any)
 
-**Stop the laptop app first.** For a SQLite database, send it through `VACUUM INTO` rather than copying the file: a stopped app routinely leaves a populated `-wal` beside the `.db`, and copying only the `.db` silently drops every transaction still in it.
+**Stop the dev app first.** The first three commands run where the data is (the laptop or the dev checkout); the last runs on fe-pro. For a SQLite database, send it through `VACUUM INTO` rather than copying the file: a stopped app routinely leaves a populated `-wal` beside the `.db`, and copying only the `.db` silently drops every transaction still in it.
 
 ```bash
 python3 -c "import sqlite3; c = sqlite3.connect('{{DB_FILE}}'); c.execute('VACUUM INTO ?', ('/tmp/{{NAME}}-transfer.db',)); c.close()"
 rsync -az /tmp/{{NAME}}-transfer.db fe-pro:/srv/stacks/{{NAME}}/data/{{DB_FILE}}
 rm /tmp/{{NAME}}-transfer.db
-ssh -t fe-pro "sudo chown -R {{ACCOUNT}}:{{ACCOUNT}} /srv/stacks/{{NAME}}/data"
+sudo chown -R {{ACCOUNT}}:{{ACCOUNT}} /srv/stacks/{{NAME}}/data
 ```
 
 Check row counts match on both sides for a spread of tables before going further. Watch for stored paths that were laptop-relative — they resolve against the container's working directory, not `/data`.
@@ -51,10 +52,11 @@ Check row counts match on both sides for a spread of tables before going further
 ## 6. Set up the backup timer (only with a database)
 
 ```bash
-ssh -t fe-pro "sudo install -d -o {{ACCOUNT}} -g {{ACCOUNT}} -m 750 /var/backups/{{NAME}}"
-ssh -t fe-pro "sudo cp /srv/stacks/{{NAME}}/repo/deploy/{{NAME}}-backup.{service,timer} /etc/systemd/system/ && \
-  sudo systemctl daemon-reload && \
-  sudo systemctl enable --now {{NAME}}-backup.timer"
+sudo install -d -o {{ACCOUNT}} -g {{ACCOUNT}} -m 750 /var/backups/{{NAME}}
+```
+
+```bash
+sudo cp /srv/stacks/{{NAME}}/repo/deploy/{{NAME}}-backup.service /srv/stacks/{{NAME}}/repo/deploy/{{NAME}}-backup.timer /etc/systemd/system/ && sudo systemctl daemon-reload && sudo systemctl enable --now {{NAME}}-backup.timer
 ```
 
 Confirm with `systemctl list-timers {{NAME}}-backup.timer`.
@@ -62,7 +64,7 @@ Confirm with `systemctl list-timers {{NAME}}-backup.timer`.
 ## 7. Build and start the container
 
 ```bash
-ssh fe-pro "cd /srv/stacks/{{NAME}}/repo/deploy && docker compose up -d --build"
+cd /srv/stacks/{{NAME}}/repo/deploy && docker compose up -d --build
 ```
 
 ## 8. Add the Caddy site block
@@ -81,7 +83,7 @@ In `/srv/stacks/caddy/Caddyfile`, add — **the `bind` line is the security boun
 }
 ```
 
-Then `ssh fe-pro "cd /srv/stacks/caddy && docker compose restart caddy"`. Confirm `ss -ltn` on the box shows `:443` bound to the tailnet IP — **not** `0.0.0.0` or `*`.
+Then `cd /srv/stacks/caddy && docker compose restart caddy`. Confirm `ss -ltn` on the box shows `:443` bound to the tailnet IP — **not** `0.0.0.0` or `*`.
 
 ## 9. Verify
 

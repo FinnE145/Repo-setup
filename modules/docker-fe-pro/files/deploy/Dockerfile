@@ -1,6 +1,6 @@
 # Pinned to the exact patch tag, not a floating minor tag -- a floating tag
 # would silently move the production interpreter on an unrelated rebuild.
-# Match the laptop's version exactly.
+# Match the dev checkout's Python exactly.
 FROM python:{{PYTHON_VERSION}}-slim
 
 WORKDIR /app

@@ -21,13 +21,16 @@
 ## What setup asks
 - **The account** it runs as: `svc` unless one of the reasons above applies. If one does, say which and propose a name (and the next free uid from SERVER.md); Finn decides. Fills `{{ACCOUNT}}`/`{{UID}}`.
 - The service name (used for `/srv/stacks/<name>/`, the container and the `<name>.fmje.dev` subdomain).
-- The container port, and a **health endpoint**: one that does no work and makes no outbound request (e.g. a login route that only builds a redirect), with its expected status code.
-- Whether the app keeps a SQLite database worth backing up (adds the backup files), and whether the newest backup should be pulled to the laptop on deploy (and that laptop's hostname).
+- The container port. Finn's convention: a service takes **456x0**, with **456x1** for its second port (dev, or a second listener); only when none is free, 457xx. Check a candidate against `ss -ltn` on the box and every file in `/srv/fe-pro/` (plans and registered redirect URIs reserve ports too, and nothing listens on those), not only SERVER.md's index.
+- A **health endpoint**: one that does no work and makes no outbound request (e.g. a login route that only builds a redirect), with its expected status code.
+- Whether the app keeps a SQLite database worth backing up (adds the backup files). Backups stay on fe-pro's OS drive (`/var/backups/<name>/`); pulling the newest one to the laptop on deploy is an option Finn doesn't usually take, so offer it rather than ask it (and with it, that laptop's hostname).
 - Whether the server runs in-process background state (job locks, workers, singletons). If so, the production server must be **single-process** — say so in the Codebase Map.
 
 ## What it adds
 - **Files** from `files/deploy/`, with the `{{…}}` values filled: `Dockerfile` (Python-shaped; adapt the base image and install step for another stack, keeping the exact-patch pin, the service account's uid and the root-owned `/app`), `docker-compose.yml`, `app.env.example` (renamed `<name>.env.example`), `deploy.sh`, `bootstrap.md`, and — with a SQLite database — `backup.sh`, `backup.service`, `backup.timer` (renamed `<name>-backup.*`).
-- **CLAUDE.md → Commands:** `Deploy: deploy/deploy.sh — run from the laptop after a branch is merged to main and pushed. One-time server setup is deploy/bootstrap.md.` On Windows, `deploy.sh` runs from Git Bash or WSL.
+- **`deploy.sh` runs where the checkout is.** With the main checkout on the laptop it runs there and reaches the box over `ssh fe-pro` (on Windows, from Git Bash or WSL). **With the main checkout on fe-pro** (the `fe-pro` module's answer), it runs on the box as `finne` with no `ssh`: drop the `ssh "$HOST"` wrappers and the backup-pull block.
+- **`bootstrap.md`'s commands are bare commands** for Finn to run as `finne` in a shell already on fe-pro, never wrapped in `ssh` (his standing rule for commands on the server). With a new account, it gains a step before the stack directory that makes it (SERVER.md, *Accounts*, has the commands).
+- **CLAUDE.md → Commands:** `Deploy: deploy/deploy.sh — run {{from the laptop | on fe-pro, as Finn}} after a branch is merged to main and pushed. One-time server setup is deploy/bootstrap.md.`
 - **CLAUDE.md → Codebase Map:** a `deploy/` bullet, including the loopback-only rule and the tripwire above in one line each.
 - **A `.gitattributes` line `*.sh text eol=lf`** — a repo checked out on Windows would otherwise give `deploy.sh` and `backup.sh` CRLF line endings, and they then fail on the server.
 - **A `.dockerignore`** excluding `.git`, the venv, local data, databases and caches — so nothing local or secret is baked into the image.
