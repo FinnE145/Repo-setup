@@ -3,7 +3,7 @@
 Read only the section for the phase you're in. The rules themselves are CLAUDE.md's *Auth and public pages*; switchyard's `docs/specs/login-O.md` is the worked example.
 
 ## Plan
-- **Start from the standard code** (this module's `files/`, or until it lands, switchyard's spec O) and write each departure from it into the spec as a decision Finn made, not as a fresh design.
+- **Start from the standard code** (this module's `files/`, copied into the repo by setup or update; switchyard's spec O is the worked example behind it) and write each departure from it into the spec as a decision Finn made, not as a fresh design. A permission model or token kind starts from the nearest example and is rewritten for the repo.
 - **Passkeys need HTTPS**, so a plain-HTTP dev server can't run them. Test them in the suite with a software authenticator, and plan the real check on production with Finn's phone and a laptop, as Verify's, with his hands-on time in the estimate.
 - **Plan the production round as Verify's:** sign up with the real mail arriving, sign out and back in with each factor, a token made and revoked, a security email received, and every route that must refuse doing so from outside.
 - **A route written before auth existed is where the gap hides.** List every existing route and say which permission check each one goes through. Switchyard's step O shipped with tokens able to read every project through an older step's routes until Verify found it.
