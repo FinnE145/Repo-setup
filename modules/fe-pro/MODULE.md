@@ -16,7 +16,7 @@
   "## fe-pro
   - **`~/SERVER.md` on `fe-pro` is authoritative for the machine.** Read it before adding, moving, starting or stopping anything on the box{{, or before designing anything that touches <what this repo touches>}}, and read `/srv/fe-pro/services/{{SERVICE_FILE}}` before touching this repo's deployment. {{READ_HOW}}
   - **Anything this repo changes on the machine** — a new service, unit, stack, bind, user/group, package — **updates `/srv/fe-pro/` in the same piece of work** (the service's file, and `SERVER.md`'s index or *Accounts* when those change), committed there. Write the current state only; history goes in `git log` or `history.md`. Facts about this repo itself go in the repo, with at most a pointer from the service's file.
-  - The clock is **UTC** (the machine is in Ontario; `TZ=America/Toronto date` for local). Dates and deadlines Finn gives are his local time: compare them against the local date, never `date` alone.
+  - The clock is **UTC** (the machine is in Ontario; `TZ=America/Toronto date` for local). Dates are Finn's local time, the ones he gives and the ones written into docs and commits: compare against and write the local date (`TZ=America/Toronto date +%F`), never `date` alone, which runs a day ahead every evening.
   - **Which account runs it:** a service never runs as `finne` (1000, root-equivalent), `agent` or root. The default is `svc` (2003); SERVER.md's *Accounts* says when to propose a new account instead, and the proposal is Finn's decision.
   {{PRIVILEGED}}
   - **Never stop or restart another service** to free a port, memory or anything else — ask. (Minecraft in particular needs its long stop timeout or the world corrupts.)"
