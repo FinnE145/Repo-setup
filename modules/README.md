@@ -11,7 +11,7 @@ Setup reads this index, then only the `MODULE.md` of each module that applies. E
 | `fe-pro` | it runs on or deploys to `fe-pro` (any way — stack, host service, the machine's own interfaces) | — |
 | `docker-fe-pro` | it deploys to `fe-pro` as a Docker stack (requires `fe-pro`) | — |
 | `firmware` | the repo carries firmware for a microcontroller board | Plan, Implement, Verify |
-| `two-checkouts` | a solo repo is worked on from two checkouts on different machines, each owning part of the tree | — |
+| `two-checkouts` | a solo repo is worked on from two checkouts on different machines, each owning part of the tree | Implement |
 | `laptop` | it's worked on from Finn's Windows laptop in the Claude desktop app | — |
 | `team` | the repo is shared with other people | Plan, Verify |
 
