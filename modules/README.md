@@ -13,6 +13,7 @@ Setup reads this index, then only the `MODULE.md` of each module that applies. E
 | `firmware` | the repo carries firmware for a microcontroller board | Plan, Implement, Verify |
 | `two-checkouts` | a solo repo is worked on from two checkouts on different machines, each owning part of the tree | Implement |
 | `laptop` | it's worked on from Finn's Windows laptop in the Claude desktop app | — |
+| `flow-auth` | a web app has accounts of its own, or any part of it is reachable from outside the tailnet ("flow auth") | Plan, Implement, Verify |
 | `team` | the repo is shared with other people | Plan, Verify |
 
 New modules (another language, another deploy target) usually arrive through `/flow harvest`, once a repo has worked out its conventions.

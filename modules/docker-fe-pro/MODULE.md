@@ -16,7 +16,18 @@
 
 ## Security model — read before changing any bind
 - The container publishes to **loopback only** (`127.0.0.1:<port>:<port>`), never `0.0.0.0`. A loopback publish also sidesteps Docker writing iptables rules that bypass the firewall.
-- An app with no login of its own is acceptable **only because Tailscale is the boundary**. **The tripwire:** the moment the app is reachable from anything outside the tailnet — a port forward, a proxied DNS record, Caddy bound wider than the tailnet IP, `tailscale funnel`, sharing it with anyone — real authentication becomes a prerequisite, its own roadmap step, not a follow-up.
+- An app with no login of its own is acceptable **only because Tailscale is the boundary**. **The tripwire:** the moment the app is reachable from anything outside the tailnet — a port forward, a proxied DNS record, Caddy bound wider than the tailnet IP, `tailscale funnel`, sharing it with anyone — real authentication becomes a prerequisite, its own roadmap step, not a follow-up. That step adds the `flow-auth` module and goes public the way below.
+
+## The public variant
+How a stack goes public on fe-pro, the way satura and tasksmcp did (`/srv/fe-pro/services/satura.md` and `tasksmcp.md`; `network.md` is authoritative for the firewall rules). Only with `flow-auth`, and only once its authentication works on the deployed app.
+- **A cloudflared tunnel container beside the app**, on the stack's own Docker network with pinned `ipv4_address`es (the firewall rules key on them), and **nothing published on the host**. A locally managed tunnel whose ingress names only the app (everything else 404), its credentials `tunnel.json` at the stack root (65532, 400), run with `--protocol http2`: QUIC from fe-pro to Cloudflare times out every 20–30 s, and a request landing in a reconnect gets a 502. **Only one machine may run a tunnel:** a second connector takes half the traffic.
+- **Firewall rules for both containers**, added to `network.md`'s table in the same change: the tunnel reaches only the app and the internet; the app starts no connection unless it needs one (satura: none; tasksmcp: the internet only), and never one into a private range. Each is checked from inside its container at install.
+- **Its own account** (SERVER.md *Accounts*, reason 3), a read-only root filesystem, `cap_drop: ALL`, `no-new-privileges`, only `/data` writable.
+- **With `Secure` cookies, Cloudflare's "Always Use HTTPS" stays on** for the domain, or a sign-in over `http://` silently fails.
+- **Never Cloudflare Access in front of an OAuth endpoint:** it breaks OAuth discovery (tasksmcp).
+- **Secrets** (the app's key, the mail key, the tunnel's credentials) are made or typed on the box and never seen by the agent; with the checkout on fe-pro, the `run-reviewed` script asks for them with `read -s` (`run-reviewed` logs only stdout and stderr).
+- **SERVER.md's index row says "public"** and how it's signed into.
+- Part of an app can go public while the rest stays on the tailnet (switchyard's planned claude.ai endpoint): the spec lists the public paths, the tunnel's ingress rules take a `path` to name only those, and the app's gate still refuses everything else from outside.
 
 ## What setup asks
 - **The account** it runs as: `svc` unless one of the reasons above applies. If one does, say which and propose a name (and the next free uid from SERVER.md); Finn decides. Fills `{{ACCOUNT}}`/`{{UID}}`.
@@ -24,6 +35,7 @@
 - The container port. Finn's convention: a service takes **456x0**, with **456x1** for its second port (dev, or a second listener); only when none is free, 457xx. Check a candidate against `ss -ltn` on the box and every file in `/srv/fe-pro/` (plans and registered redirect URIs reserve ports too, and nothing listens on those), not only SERVER.md's index.
 - A **health endpoint**: one that does no work and makes no outbound request (e.g. a login route that only builds a redirect), with its expected status code.
 - Whether the app keeps a SQLite database worth backing up (adds the backup files). Backups stay on fe-pro's OS drive (`/var/backups/<name>/`); pulling the newest one to the laptop on deploy is an option Finn doesn't usually take, so offer it rather than ask it (and with it, that laptop's hostname).
+- Whether any of it is reachable from outside the tailnet. If so, it adds `flow-auth` and the public variant above, and setup asks which paths.
 - Whether the server runs in-process background state (job locks, workers, singletons). If so, the production server must be **single-process** — say so in the Codebase Map.
 
 ## What it adds
