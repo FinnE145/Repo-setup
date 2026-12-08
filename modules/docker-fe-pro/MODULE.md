@@ -2,7 +2,7 @@
 
 **Applies when** the project is deployed to `fe-pro`, Finn's home server, as a Docker stack. Distilled from Symr's hosting step, which is the worked example.
 
-**Requires the `fe-pro` module**, which carries the machine-wide rules (read `SERVER.md` first and keep it updated, UTC, `sudo` is Finn's). Setup adds both.
+**Requires the `fe-pro` module**, which carries the machine-wide rules (read `SERVER.md` first and keep it updated, UTC, `sudo` is Finn's, through `run-reviewed` from a checkout on the box). Setup adds both.
 
 ## The stack conventions this module relies on
 **`~/SERVER.md` on `fe-pro` is authoritative over this summary.** Before writing any deploy file, read it (as the `fe-pro` section of CLAUDE.md says) and trust it wherever it disagrees with the list below.
@@ -30,6 +30,7 @@
 - **Files** from `files/deploy/`, with the `{{…}}` values filled: `Dockerfile` (Python-shaped; adapt the base image and install step for another stack, keeping the exact-patch pin, the service account's uid and the root-owned `/app`), `docker-compose.yml`, `app.env.example` (renamed `<name>.env.example`), `deploy.sh`, `bootstrap.md`, and — with a SQLite database — `backup.sh`, `backup.service`, `backup.timer` (renamed `<name>-backup.*`).
 - **`deploy.sh` runs where the checkout is.** With the main checkout on the laptop it runs there and reaches the box over `ssh fe-pro` (on Windows, from Git Bash or WSL). **With the main checkout on fe-pro** (the `fe-pro` module's answer), it runs on the box as `finne` with no `ssh`: drop the `ssh "$HOST"` wrappers and the backup-pull block.
 - **`bootstrap.md`'s commands are bare commands** for Finn to run as `finne` in a shell already on fe-pro, never wrapped in `ssh` (his standing rule for commands on the server). With a new account, it gains a step before the stack directory that makes it (SERVER.md, *Accounts*, has the commands).
+- **With the main checkout on fe-pro, the `sudo` steps become one `run-reviewed` script** (the `fe-pro` section's rules), not commands to paste. The agent writes it to `/srv/fe-pro/review/<name>-bootstrap.sh` at the first deploy, pinned to the commit it tested; it makes the account and the stack and backup directories, clones the repo as `finne`, installs the backup units, then starts the stack and checks it (the service's uid, the loopback-only bind, the health endpoint directly and through Caddy, one backup run), stopping the stack on a failed check. `bootstrap.md` drops its "deliberately not a script" line, lists in order what the script does, and gives the command (`run-reviewed -s /srv/fe-pro/review/<name>-bootstrap.sh`); the Cloudflare record stays a step of its own for Finn. Switchyard's `deploy/bootstrap.md` is the worked example.
 - **CLAUDE.md → Commands:** `Deploy: deploy/deploy.sh — run {{from the laptop | on fe-pro, as Finn}} after a branch is merged to main and pushed. One-time server setup is deploy/bootstrap.md.`
 - **CLAUDE.md → Codebase Map:** a `deploy/` bullet, including the loopback-only rule and the tripwire above in one line each.
 - **A `.gitattributes` line `*.sh text eol=lf`** — a repo checked out on Windows would otherwise give `deploy.sh` and `backup.sh` CRLF line endings, and they then fail on the server.
