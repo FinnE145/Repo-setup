@@ -15,7 +15,7 @@ Look where lessons get written down, cheapest first:
 - **The roadmap** — *Cross-cutting notes*, and "Trap:" or "learned the hard way" lines in step sections.
 - **Findings or post-mortem docs** under `docs/`, if Finn points you at them or their names say so. Skim their conclusions only — they are usually long, and most of their content is about this project.
 - **Deviations from the templates** that look deliberate — a section reworded, a rule tightened — which may be improvements the template should take.
-- **A module's code the repo customised** (`flow-auth`'s standard code, once `modules/flow-auth/files/` holds it): diff the repo's copy against `files/`. A change any project would want is a candidate; one that only suits this project stays where it is.
+- **A module's code the repo customised** (`flow-auth`'s standard code in `modules/flow-auth/files/`): diff the repo's copy against `files/`. A change any project would want is a candidate; one that only suits this project stays where it is. A repo whose auth came before `files/` (switchyard) is compared by reading, idea by idea, not by diff (`modules/flow-auth/MODULE.md`).
 - **A missing module** — a kind of project (firmware, a different language, a different deploy target) this repo has worked out conventions for that no module covers.
 
 ## 3. Filter
