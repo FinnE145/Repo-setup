@@ -22,7 +22,7 @@ One numbered batch, brief first. Above the list, say what you inferred from step
 The core questions:
 1. **Full or lite?** Full is the Plan → Implement → Verify workflow with specs, a roadmap and the finish-up rules. Lite is CLAUDE.md alone — Finn's standing preferences (asking questions, KISS, no assumptions, code hygiene, git tripwires) with no phases, specs or roadmap. Lite suits small or throwaway projects.
 2. **What is it?** A name and a one-line purpose, plus a sentence or two for the Overview.
-3. **Solo or shared?** Shared adds the `team` module. (Finn almost always works solo.)
+3. **Solo or shared?** Shared adds the `team` module. (Finn almost always works solo.) **And public or private?** Most of his repos are public; infer it from the remote where you can. Public fills *Code Hygiene*'s public-repo line: ask what identifies his setup here that must never be committed (hostnames, device names, IPs, account names).
 4. **Stack:** language(s), framework(s), storage, and **exact versions** — never assumed.
 5. **Which OS(es)** will this repo be worked on from — Windows, macOS/Linux, or both? Both means per-OS command variants.
 6. **Is there a UI?** If yes: do looks matter, or function over form? (frontend module.) Decide this yourself where it's obvious — a headless bridge or a CLI has none — and say so in the brief rather than asking.

@@ -22,6 +22,7 @@ This repo runs the **lite** setup: no Plan/Implement/Verify phases, no specs, no
 ## Code Hygiene
 - **Comments explain *why*, not *what*** — most of the valuable ones record a failure that actually happened. Never strip them to "clean up".
 - **Placeholders for personal identifiers in docs** — contact/sender names, Wi-Fi SSIDs, MAC addresses and the like. The repo, and anyone reading it, doesn't need them to understand anything.
+{{PUBLIC_NOTE: if the repo is public, add: "- **The repo is public.** Never commit secrets, signing certificates or keys, or {{what identifies Finn's setup here, as he listed it: real hostnames, device names, IPs, account names}}, in code, docs or test fixtures." For a private repo, drop this line.}}
 - **TODOs stay rare** (aim for none), with zero `FIXME`/`HACK`/`XXX` and no commented-out code.
 
 ## Commands
