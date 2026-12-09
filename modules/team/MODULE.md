@@ -1,6 +1,6 @@
 # Module: team
 
-**Applies when** the repo is shared with other people. Finn almost always works solo, so this exists mainly as a guard: the solo rules (ff-only merges into `main` yourself, force-pushing a rewrite, one checkout) range from rude to destructive on a shared repo.
+**Applies when** the repo is shared with other people. The owner almost always works solo, so this exists mainly as a guard: the solo rules (ff-only merges into `main` yourself, force-pushing a rewrite, one checkout) range from rude to destructive on a shared repo.
 
 ## What it changes
 - **CLAUDE.md → Git Workflow:** replace everything between `<!-- flow:git -->` and `<!-- /flow:git -->` with:

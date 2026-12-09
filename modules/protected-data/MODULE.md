@@ -3,7 +3,7 @@
 **Applies when** the project reads or writes something that must never be corrupted: a database of hand-made curation that no re-download can rebuild, a live account the code holds write access to (a music library, a calendar, a mailbox), money, or a device that can be bricked. Also when the project talks to an external API with hard limits worth writing down.
 
 ## What setup asks
-- What exactly must never be corrupted or wrongly modified, in Finn's words.
+- What exactly must never be corrupted or wrongly modified, in the owner's words.
 - Whether one module is (or should be) the only one that writes to it.
 - Any external service or API involved, and whether there's already a list of its hard limits (rate limits, things the API simply can't do, required scopes).
 

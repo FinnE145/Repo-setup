@@ -4,7 +4,7 @@
 
 ## What setup asks (skip what context already answers)
 - The exact Python version (never assumed; the venv is built on it).
-- Whether `venv` + `requirements.txt` is the environment (the default Finn has used), or something else.
+- Whether `venv` + `requirements.txt` is the environment (the default the owner has used), or something else.
 
 ## What it adds
 - **CLAUDE.md → Tech Stack:** the Python version and environment, as stated. Where the venv is built on the system interpreter, add: "A distro upgrade that changes the system Python leaves every venv on it without its packages: rebuild them."

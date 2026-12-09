@@ -1,8 +1,8 @@
 # Bootstrap: hosting {{NAME}} on `fe-pro`
 
-One-time setup, run by hand. Deliberately not a script: most of this is Finn's to do, and a repeatable script that silently re-did it would be dangerous. Redeploys after this go through `deploy/deploy.sh`.
+One-time setup, run by hand. Deliberately not a script: most of this is the owner's to do, and a repeatable script that silently re-did it would be dangerous. Redeploys after this go through `deploy/deploy.sh`.
 
-**`~/SERVER.md` on `fe-pro` is authoritative** over anything assumed here — check it first, and add this service to it when done. Every command below is run by Finn, as `finne`, in a shell already on fe-pro, except where a step says it runs on the laptop.
+**`~/SERVER.md` on `fe-pro` is authoritative** over anything assumed here — check it first, and add this service to it when done. Every command below is run by the owner, as `finne`, in a shell already on fe-pro, except where a step says it runs on the laptop.
 
 {{NEW_ACCOUNT_STEP: only when setup proposed an account of its own — a step "Make the `<account>` account (uid N)" before the stack directory, with SERVER.md's *Accounts* commands (group first, so the gid matches) and adding its row there; otherwise delete this line}}
 

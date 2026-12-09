@@ -12,7 +12,7 @@ COPY . .
 
 # {{ACCOUNT, default svc}} ({{UID, default 2003}}): fe-pro's service account
 # (SERVER.md, "Accounts"), which owns /srv/stacks/{{NAME}}/data on the host.
-# Never 1000 (finne): that uid is Finn, and root-equivalent. Every writable
+# Never 1000 (finne): that uid is the owner's account, and root-equivalent. Every writable
 # path is under /data, so /app stays root-owned and the service can't rewrite
 # its own code.
 ENV PYTHONDONTWRITEBYTECODE=1

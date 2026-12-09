@@ -1,6 +1,6 @@
 # Repo-setup — the `flow` skill
 
-Finn's project workflow for Claude Code, as one user-level skill: **Plan → Implement → Verify** phases, plus commands that set up a repo, keep it in line with the templates, and carry lessons back.
+The owner's project workflow for Claude Code, as one user-level skill: **Plan → Implement → Verify** phases, plus commands that set up a repo, keep it in line with the templates, and carry lessons back.
 
 ## Install (once per device)
 
@@ -48,5 +48,5 @@ lessons/testing.md  testing lessons, read only when tests are being written or m
 
 - `CLAUDE.md` — with `{{…}}` slots filled and `<!-- flow:… -->` markers kept (update uses them).
 - `.claude/flow.json` — mode, modules, and the commit of this repo it was last synced to.
-- `.claude/flow/for-harvest.md` — notes for the next `/flow harvest`: what other repos should start with, and what Finn wants raised there.
+- `.claude/flow/for-harvest.md` — notes for the next `/flow harvest`: what other repos should start with, and what the owner wants raised there.
 - Full mode: `docs/Planning/roadmap.md`, `docs/Planning/feature_ideas.md`, `docs/specs/`.

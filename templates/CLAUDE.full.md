@@ -24,7 +24,7 @@
 - **Comments explain *why*, not *what*** — most of the valuable ones record a failure that actually happened. Never strip them to "clean up"; a refactor should leave comment density where it was or higher.
 - **Module invariants are stated, and kept.** What a module never touches, what it alone writes, what it never commits — written in the Codebase Map. Moving code between modules is exactly what violates one by accident, so check them when you do.
 - **Placeholders for personal identifiers in docs** — contact/sender names, Wi-Fi SSIDs, MAC addresses and the like. The repo, and anyone reading it, doesn't need them to understand anything.
-{{PUBLIC_NOTE: if the repo is public, add: "- **The repo is public.** Never commit secrets, signing certificates or keys, or {{what identifies Finn's setup here, as he listed it: real hostnames, device names, IPs, account names}}, in code, docs or test fixtures." For a private repo, drop this line.}}
+{{PUBLIC_NOTE: if the repo is public, add: "- **The repo is public.** Never commit secrets, signing certificates or keys, {{what identifies the owner's setup here, as they listed it: real hostnames, device names, IPs, account names}}, **or any person's name** (the owner's included) **or personal relation** (a partner, family, a friend), in code, docs, specs, commit messages or test fixtures. Say "the owner" or name a role, never a person. Git's own author field is the one place a name has to be." For a private repo, drop this line.}}
 - **TODOs stay rare** (aim for none), with zero `FIXME`/`HACK`/`XXX` and no commented-out code.
 
 ## Commands

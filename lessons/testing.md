@@ -6,7 +6,7 @@ Read by Implement when it writes tests and by Verify when it measures them — n
 - **Characterization tests**: the expected value *is* the current output, and obtaining it by running the code is correct — that is the point. They answer "did this change anything?" and nothing else. They are what make a refactor safe; they say nothing about whether current behaviour is right.
 - **Specification tests**: the expected value comes from the spec. Obtaining it by running the code is a **tautology that tests nothing and silently ratifies bugs** — and it is the path of least resistance for any agent told "write tests for this", which is why it is a hard rule.
 - **Every test carries a one-line source comment**: the spec clause, or `characterization`. It makes review a fast scan of (assertion, cited clause) pairs, and during a refactor it says at a glance which tests may legitimately be regenerated (function-level characterization, when a function moves) and which must never be (anything spec-derived).
-- **On an existing codebase with no trustworthy specs, audit the specs before writing specification tests.** Tests written against code can only encode what it does; they freeze every existing bug into a green suite. Where code and spec differ, that difference is a decision for Finn, not something a test should quietly ratify.
+- **On an existing codebase with no trustworthy specs, audit the specs before writing specification tests.** Tests written against code can only encode what it does; they freeze every existing bug into a green suite. Where code and spec differ, that difference is a decision for the owner, not something a test should quietly ratify.
 
 ## A test can be neither kind and still be green
 Both kinds assume the assertion would *notice* a wrong answer. Two distinct shapes, needing two different questions:
@@ -50,5 +50,5 @@ Coverage is blind to the second by definition, and mutation is the only thing th
 
 ## Bugs found while testing
 - **Inside an Implement session, in code that session wrote:** fix the code; the test stays as written.
-- **In code that predates the session:** stop and ask Finn.
+- **In code that predates the session:** stop and ask the owner.
 - **During a dedicated audit or sweep of existing code** (where the point is to see everything before changing anything): record, don't fix. Each bug gets a test asserting the *correct* behaviour, marked as a strict expected failure citing its entry in the findings doc, so the day it's fixed the unexpected pass fails loudly. **The findings doc and the expected-failure set must match exactly.**

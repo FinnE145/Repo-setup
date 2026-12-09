@@ -1,6 +1,6 @@
 # Module: firmware
 
-**Applies when** the repo carries firmware for a microcontroller board (Arduino, ESP-IDF, Pico SDK, …), usually beside the server it talks to. Distilled from desk-bridge's dashboard (an ESP32-S3 display with LVGL, and a Pico 2 input module), roadmap steps E and E2, 2026-10-13 to 10-16, with lessons added through 10-28. Usually comes with `two-checkouts` (the board is plugged into a different machine from the server code) and, on Finn's laptop, `laptop`. The phase-notes point at `lessons/firmware.md` for the hardware and library detail.
+**Applies when** the repo carries firmware for a microcontroller board (Arduino, ESP-IDF, Pico SDK, …), usually beside the server it talks to. Distilled from desk-bridge's dashboard (an ESP32-S3 display with LVGL, and a Pico 2 input module), roadmap steps E and E2, 2026-10-13 to 10-16, with lessons added through 10-28. Usually comes with `two-checkouts` (the board is plugged into a different machine from the server code) and, on the owner's laptop, `laptop`. The phase-notes point at `lessons/firmware.md` for the hardware and library detail.
 
 ## What setup asks
 - The board(s), and where the schematic is (a vendor PDF, a link). Pins come from it.

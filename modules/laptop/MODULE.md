@@ -1,6 +1,6 @@
 # Module: laptop
 
-**Applies when** the repo is worked on from Finn's Windows laptop (the G14) in the Claude desktop app: code edited, built or run there. Distilled from desk-bridge's firmware sessions.
+**Applies when** the repo is worked on from the owner's Windows laptop (the G14) in the Claude desktop app: code edited, built or run there. Distilled from desk-bridge's firmware sessions.
 
 ## What setup asks
 Confirming it applies, and whether the project is itself an MSIX-packaged app. The traps below are the machine's, not the repo's.

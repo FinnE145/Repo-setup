@@ -1,6 +1,6 @@
 # Module: two-checkouts
 
-**Applies when** a solo repo is worked on from two checkouts on different machines, each owning part of the tree (e.g. the server code on `fe-pro`, the firmware on the laptop the board is plugged into), with work moving between them only through GitHub. Not for worktrees on one machine, and not with `team` (ask Finn how to combine the two if both ever apply). Distilled from desk-bridge (since roadmap E, 2026-10-13).
+**Applies when** a solo repo is worked on from two checkouts on different machines, each owning part of the tree (e.g. the server code on `fe-pro`, the firmware on the laptop the board is plugged into), with work moving between them only through GitHub. Not for worktrees on one machine, and not with `team` (ask the owner how to combine the two if both ever apply). Distilled from desk-bridge (since roadmap E, 2026-10-13).
 
 ## What setup asks
 - Both checkouts: machine and path, and which folders each one owns.

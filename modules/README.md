@@ -12,7 +12,7 @@ Setup reads this index, then only the `MODULE.md` of each module that applies. E
 | `docker-fe-pro` | it deploys to `fe-pro` as a Docker stack (requires `fe-pro`) | — |
 | `firmware` | the repo carries firmware for a microcontroller board | Plan, Implement, Verify |
 | `two-checkouts` | a solo repo is worked on from two checkouts on different machines, each owning part of the tree | Implement |
-| `laptop` | it's worked on from Finn's Windows laptop in the Claude desktop app | — |
+| `laptop` | it's worked on from the owner's Windows laptop in the Claude desktop app | — |
 | `flow-auth` | a web app has accounts of its own, or any part of it is reachable from outside the tailnet ("flow auth") | Plan, Implement, Verify |
 | `team` | the repo is shared with other people | Plan, Verify |
 

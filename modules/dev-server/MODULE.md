@@ -15,4 +15,4 @@
   - Conventional port: "- If the dev port is occupied, it's usually another chat's server — **stop and ask me to free it** rather than picking another port or skipping the verification."
 - **CLAUDE.md → No Assumptions**, for the kept-up service only, the *What not to ask* list gains: "- **{{SERVICE}}**: starting it, recreating it after a change to its config, or pointing a dev copy at it. {{The real one stays mine.}}"
 - **CLAUDE.md → Commands**, for every variant: "- **Stray processes:** a session stops what it started (a dev server, anything in the background). Stop things by PID, never `pkill -f`: run through the shell tool, its pattern matches the tool's own shell and kills it (exit 144, no output)."
-- If Finn uses Claude Code's preview tooling for this repo, offer to register the run command in `.claude/launch.json` so a session can start the server through it rather than a raw shell command. Ask; don't assume.
+- If the owner uses Claude Code's preview tooling for this repo, offer to register the run command in `.claude/launch.json` so a session can start the server through it rather than a raw shell command. Ask; don't assume.
