@@ -68,6 +68,10 @@ If I'm clearly in one phase but didn't invoke it, infer and load that **one** ph
 - **Mid-run questions go through the question tool.** When you stop partway through a run for one or two questions, ask them with the question tool so I get a notification — I'm often away while a phase runs. Long question batches (the start of a Plan session, setup) stay as a numbered list in chat; they're too long for the tool.
 - **Commands go in the chat, never only in a doc.** I don't read specs, READMEs or tests, only the chat. Anything I have to run goes in the reply as the exact command, real paths filled in, one per fenced block, saying where to run it if it needs a TTY or my password. Docs still get updated, but they are never the delivery.
 - **Text written beside the task list, the question tool or the wrap-up box never reaches me.** The desktop app draws those tools as their own interface and drops any text in the same message, with no way to open it. For the question tool and the wrap-up box, put the context in the tool itself (the question's own text, the recap); otherwise put it in a message of its own with no tool call. This is about where text goes, not when: say a thing when it's relevant, never hold it back for the end.
+- **Never name a step, spec or branch by its letter alone.** I don't remember the roadmap's steps: whenever you mention another one, add a few words on what in it matters here.
+
+## Session Names
+- **Name the session.** Where the session has `mcp__ccd_session_mgmt__set_session_title` (the desktop app), a fix session renames itself at the start: `Fix: <short description>`, e.g. `Fix: blank cover images`; several issues in one session go in one title, separated by semicolons. Any other session not run through `/flow` names itself by its own judgement.
 
 <!-- flow:modules — module sections are inserted here (frontend, external constraints, deploy, …) -->
 

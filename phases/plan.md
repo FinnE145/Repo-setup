@@ -28,7 +28,7 @@ Before reading any code, set where this work lives — a fresh session inherits 
 The spec is the **first commit of the step** (on a fresh branch, the branch's first commit); implementation commits stack on top later.
 
 ## Then: remind the owner what the step is
-Before the first questions, write out what the step is: its roadmap entry and the relevant facts from elsewhere (measured facts, earlier steps' notes), so the owner starts from the same picture.
+Before the first questions, write out what the step is: its roadmap entry and the relevant facts from elsewhere (measured facts, earlier steps' notes), so the owner starts from the same picture. The owner doesn't remember the roadmap's steps: whenever another step is mentioned (in this recap, a question or a decision), give its letter plus a very brief description of what in it is relevant here, never the letter alone.
 
 ## How to ask
 - **Question-driven, no assumptions.** Never decide anything the owner hasn't stated — scope, UX, data model, permissions, anything outward. If something's undefined, ask.
