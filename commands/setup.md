@@ -4,6 +4,8 @@ Sets up the repo you're in for the owner's workflow: CLAUDE.md, and in full mode
 
 Runs on any model. Paths are relative to this skill's folder unless they start with the repo.
 
+**First, rename the session** as `SKILL.md`'s *Name the session* says.
+
 ## 1. Update this skill
 Run `git -C <this skill's folder> pull --ff-only`. If it fails (offline, local edits), say so in one line and ask whether to continue with the installed version — don't fix the clone yourself. Note the resulting commit (`git -C <folder> rev-parse --short HEAD`); it becomes the stamp in `.claude/flow.json`.
 

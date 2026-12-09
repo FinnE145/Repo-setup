@@ -4,6 +4,8 @@ The reverse of `/flow update`: find what this repo has learned that **future rep
 
 Question-driven: propose, ask, change only what the owner confirms. Runs on any model, but Opus judges "is this generic?" better — say so once if you're on something else, then carry on.
 
+**First, rename the session** as `SKILL.md`'s *Name the session* says.
+
 ## 1. Update this skill, and check it's clean
 `git -C <this skill's folder> pull --ff-only`, then `git status`. If the clone has uncommitted changes, stop and show them — never harvest on top of edits nobody has looked at.
 

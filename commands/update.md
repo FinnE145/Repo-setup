@@ -4,6 +4,8 @@ Two jobs, in one pass: bring the repo up to the **current templates** (whatever 
 
 Runs on any model. Paths are relative to this skill's folder unless they start with the repo.
 
+**First, rename the session** as `SKILL.md`'s *Name the session* says.
+
 ## 1. Update this skill
 `git -C <this skill's folder> pull --ff-only`. If it fails, say so in one line and ask whether to continue with the installed version. Note the new commit.
 

@@ -9,6 +9,9 @@ If it isn't Opus, **stop right there**: say which model you're on and that Verif
 
 That block is written at session start, so it's a *fresh-session* check. If the owner has switched models mid-session it can be stale — so if they say they're already on Opus and the block disagrees, take their word and carry on. Never stop them twice for the same check.
 
+## Then: name the session
+Once the model is right, rename the session as `SKILL.md`'s *Name the session* says, before anything else.
+
 ## Then: load the repo's flow context
 1. Read `.claude/flow.json`. If it's missing, stop: this repo hasn't been set up — offer `/flow setup`. If its `mode` is `lite`, stop and say so: this repo runs the lite setup, with no phases, specs or roadmap. Ask whether to carry on anyway or upgrade it with `/flow update`.
 2. For each entry in its `modules` that has a `modules/<name>/phase-notes.md` in this skill's folder, read that file's **Verify** section, if it has one. Module notes add to this file; where they conflict, the module notes win.
