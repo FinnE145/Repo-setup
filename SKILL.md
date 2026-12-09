@@ -24,3 +24,10 @@ Read the first word of the argument:
 **No argument, or an unrecognised one:** if the repo has no `.claude/flow.json`, it hasn't been set up — offer `/flow setup`. Otherwise, if the owner is clearly in one phase, infer it and load that **one** file (never more than one; if it's ambiguous, ask which). If you inferred, say which file you loaded in one line before starting.
 
 Read the routed file and follow it exactly as if it were this skill. Don't read the other phase or command files.
+
+## Name the session
+Where the session has `mcp__ccd_session_mgmt__set_session_title` (the desktop app), rename it at the start with `session_id: "self"`; if the owner set the title themselves, the app asks them first. The CLI has no such tool, so a CLI session keeps its generated title.
+- **Phases:** `<Plan|Implement|Verify> <step>`, e.g. `Plan A`. Add ` (<device>)` only when the step has two sessions in that phase, e.g. `Implement A (fe-pro)`.
+- **The skill's own commands** keep the `Flow` prefix: `Flow harvest`, `Flow update`, `Flow setup`.
+- **Two things in one session** go in one title, separated by semicolons, without repeating the prefix: `Flow harvest; update`. A small step done whole in one session lists its phases before the step: `Plan implement verify A`.
+- **Small extras** picked up along the way don't change the title.
