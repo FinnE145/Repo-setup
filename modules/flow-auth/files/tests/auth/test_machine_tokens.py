@@ -12,6 +12,17 @@ from conftest import client_for, make_app, prod_settings
 
 
 @pytest.fixture
+def tokens_app(tmp_path, mailbox):
+    # Here, not in conftest.py: the core suite stands alone without this example.
+    return make_app(prod_settings(tmp_path), mailbox, [machine_tokens])
+
+
+@pytest.fixture
+def tokens_client(tokens_app):
+    return client_for(tokens_app, PROD_ORIGIN)
+
+
+@pytest.fixture
 def owner(tokens_client, mailbox, clock):
     sign_up(tokens_client, mailbox)
     return tokens_client

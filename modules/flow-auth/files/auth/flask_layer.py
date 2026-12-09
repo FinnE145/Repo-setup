@@ -137,7 +137,7 @@ def init_app(app, cfg=None, mail_transport=None, extensions=()):
         raw = gate.renews_cookie(a, g.get("auth_principal"),
                                  response.headers.getlist("Set-Cookie"))
         if raw:
-            response.set_cookie(a.session_cookie, raw, **a.cookie_flags(gate.SIGN_IN_LIFETIME))
+            response.set_cookie(a.session_cookie, raw, **a.cookie_flags(settings.SIGN_IN_LIFETIME))
         for name, value in gate.SECURITY_HEADERS.items():
             response.headers.setdefault(name, value)
         return response

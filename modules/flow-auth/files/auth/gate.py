@@ -16,7 +16,6 @@ from urllib.parse import quote, urlparse
 
 from auth import keys, settings, store
 
-SIGN_IN_LIFETIME = 7 * 24 * 3600
 PENDING_LIFETIME = 600
 #: Last-use times are written at most this often (seconds).
 TOUCH_GAP = 60
@@ -44,13 +43,21 @@ _DEV_LABEL = b"auth-dev-cookie-v1"
 #: Every response, app-wide. Not `no-referrer`: a page served with it makes the
 #: browser send `Origin: null` on its own form posts, which the origin check refuses.
 SECURITY_HEADERS = {"X-Content-Type-Options": "nosniff", "Referrer-Policy": "same-origin"}
-#: The auth pages' own. The repo's pages choose their own policy.
-PAGE_HEADERS = {
-    "Cache-Control": "no-store",
-    "Content-Security-Policy": (
-        "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; "
-        "connect-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'"),
-}
+#: The auth pages' own. The repo's pages choose their own policy. An inline script
+#: is admitted by its hash (`settings.PAGE_SCRIPT_HASHES`), never by `'unsafe-inline'`;
+#: `font-src` is for an icon font the repo's stylesheet loads.
+def _page_headers():
+    script_src = " ".join(["'self'"] + [f"'{h}'" for h in settings.PAGE_SCRIPT_HASHES])
+    return {
+        "Cache-Control": "no-store",
+        "Content-Security-Policy": (
+            f"default-src 'none'; script-src {script_src}; style-src 'self'; "
+            "img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self'; "
+            "base-uri 'none'; frame-ancestors 'none'"),
+    }
+
+
+PAGE_HEADERS = _page_headers()
 
 
 @dataclass(frozen=True)
@@ -214,7 +221,7 @@ def resolve_principal(auth, headers, cookies):
 
 def _user(auth, raw):
     with auth.conn() as conn:
-        row = store.get_sign_in(conn, keys.digest(raw), SIGN_IN_LIFETIME)
+        row = store.get_sign_in(conn, keys.digest(raw), settings.SIGN_IN_LIFETIME)
         if row is None:
             return None
         touched = store.touch_sign_in(conn, row["id"], TOUCH_GAP)

@@ -27,11 +27,21 @@ TIME_ZONE = "America/Toronto"
 #: secret unreadable, so a repo moving onto this code keeps its old value
 #: (switchyard's is b"switchyard-totp").
 TOTP_AAD = b"auth-totp"
+#: How long a sign-in lasts from its last use (seconds). Switchyard keeps 7 days;
+#: a tool opened about monthly wants longer.
+SIGN_IN_LIFETIME = 7 * 24 * 3600
+#: CSP hashes (`sha256-...`) of the inline scripts the auth pages carry, e.g. a
+#: site's no-flash theme script. Never `'unsafe-inline'`.
+PAGE_SCRIPT_HASHES = ()
 
 #: "owner": sign-up exists only until the first account does (switchyard).
 #: "invite": sign-up needs an invite link an account made.
 #: "open": anyone can sign up.
 SIGNUP_MODES = ("owner", "invite", "open")
+#: The modes `check()` accepts. A repo that can't support one yet (invite and open
+#: sign-up before accounts own their data) narrows this rather than deleting the
+#: code, so flow's tests of that mode keep running.
+ALLOWED_SIGNUP_MODES = SIGNUP_MODES
 
 # -- configuration from the environment ---------------------------------------
 
@@ -79,8 +89,8 @@ class Settings:
             raise RuntimeError(f"{p}ORIGIN must be set, as scheme://host[:port] with no path")
         if not self.secret_key_file:
             raise RuntimeError(f"{p}SECRET_KEY_FILE is not set")
-        if self.signup_mode not in SIGNUP_MODES:
-            raise RuntimeError(f"{p}SIGNUP_MODE must be one of {', '.join(SIGNUP_MODES)}")
+        if self.signup_mode not in ALLOWED_SIGNUP_MODES:
+            raise RuntimeError(f"{p}SIGNUP_MODE must be one of {', '.join(ALLOWED_SIGNUP_MODES)}")
         if not self.mail_from:
             raise RuntimeError(f"{p}MAIL_FROM is not set")
         if self.dev:

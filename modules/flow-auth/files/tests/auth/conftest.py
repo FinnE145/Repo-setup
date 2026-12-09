@@ -16,7 +16,7 @@ import pytest
 from argon2 import PasswordHasher
 from flask import Flask
 
-from auth import accounts, flask_layer, flows, gate, machine_tokens, store
+from auth import accounts, flask_layer, flows, gate, store
 from auth.settings import Settings
 from auth_helpers import DEV_ORIGIN, PROD_ORIGIN, MailBox
 
@@ -148,13 +148,3 @@ def prod_app(tmp_path, mailbox):
 def prod_client(prod_app):
     # https, so the Secure cookies the app sets are sent back.
     return client_for(prod_app, PROD_ORIGIN)
-
-
-@pytest.fixture
-def tokens_app(tmp_path, mailbox):
-    return make_app(prod_settings(tmp_path), mailbox, [machine_tokens])
-
-
-@pytest.fixture
-def tokens_client(tokens_app):
-    return client_for(tokens_app, PROD_ORIGIN)
